@@ -1,0 +1,91 @@
+{% load sekizai_tags i18n wiki_tags static %}<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="utf-8">
+    <title>{% block wiki_pagetitle %}{% endblock %}{% block wiki_site_title %} - django-\/\/  i K |{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="">
+    <meta name="author" content="www.django-wiki.org">
+
+    <!-- styles -->
+    <link href="{% static "wiki/bootstrap/css/wiki-bootstrap.min.css" %}" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}?v=2">
+
+    {% render_block "css" %}
+  </head>
+
+  <body>
+
+    {% block wiki_navbar %}
+
+    <nav class="topbar">
+
+      <div class="topbar-left">
+        <a class="logo" href="{% url 'wiki:root' %}">
+          📚 Base de Conhecimento
+        </a>
+
+        <a href="{% url 'wiki:root' %}">Início</a>
+        <a href="#">Sobre</a>
+      </div>
+
+      <div class="topbar-right">
+        {% block wiki_header_navlinks %}
+        {% endblock %}
+      </div>
+
+    </nav>
+
+    {% endblock %}
+
+    {% block wiki_body %}
+
+      <div class="layout">
+
+        <aside class="sidebar">
+          <button class="sidebar-toggle" id="sidebarToggle" title="Recolher menu">&#9776;</button>
+          <h2>Menu</h2>
+          <ul>
+            <li><a href="{% url 'wiki:root' %}">Início</a></li>
+            <li><a href="#">Sistemas</a></li>
+            <li><a href="#">Infraestrutura</a></li>
+          </ul>
+        </aside>
+
+        <main>
+
+          {% wiki_messages %}
+
+          {% block wiki_breadcrumbs %}
+          {% endblock %}
+
+          {% block wiki_contents %}
+          {% endblock %}
+
+        </main>
+
+      </div>
+
+    {% endblock %}
+
+    <script src="{% static "wiki/js/jquery-3.6.0.min.js" %}"></script>
+    <script src="{% static "wiki/js/core.js" %}"></script>
+    <script src="{% static "wiki/js/popper.js" %}"></script>
+    <script src="{% static "wiki/bootstrap/js/bootstrap.bundle.min.js" %}"></script>
+
+    <script src="{% static "wiki/js/respond.min.js" %}"></script>
+
+    {% render_block "js" %}
+
+    <script>
+      const toggle = document.getElementById('sidebarToggle');
+      const sidebar = document.querySelector('.sidebar');
+
+      toggle.addEventListener('click', function () {
+        sidebar.classList.toggle('collapsed');
+      });
+    </script>
+
+  </body>
+</html>
